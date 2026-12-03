@@ -1,9 +1,7 @@
 import QtQuick
-import Quickshell
-import qs.Commons
-import qs.Ui
+import qs.Ui as Ui
 
-BarWidget {
+Ui.BarWidget {
   id: root
   moduleName: "omarchy_pws_weather"
 
@@ -26,7 +24,7 @@ BarWidget {
   function refresh() { if (panelItem) panelItem.refresh(true) }
   function closeForPopoutSwitch() { if (panelItem) panelItem.closeForPopoutSwitch() }
 
-  implicitWidth: button.implicitWidth
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
   implicitHeight: button.implicitHeight
 
   onBarChanged: injectPanel()
@@ -46,12 +44,17 @@ BarWidget {
     }
   }
 
-  WidgetButton {
+  Ui.WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.panelItem ? root.panelItem.barLabel : "󰖐 —"
-    tooltipText: root.panelItem ? root.panelItem.barTooltip : "Omarchy PWS Weather"
+    // Keep side bars within their cross-axis width; details stay in the tooltip.
+    text: root.vertical
+      ? (root.panelItem ? root.panelItem.glyph : "󰖐")
+      : (root.panelItem ? root.panelItem.barLabel : "󰖐 —")
+    tooltipText: root.panelItem
+      ? (root.vertical ? root.panelItem.temperature + " · " : "") + root.panelItem.barTooltip
+      : "Omarchy PWS Weather"
     dimmed: root.panelItem ? root.panelItem.loading : false
 
     onPressed: function(code) {

@@ -3,10 +3,12 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
+import qs.Ui as Ui
 import "WeatherModel.js" as WeatherModel
 
-Panel {
+Ui.Panel {
   id: root
   moduleName: "omarchy_pws_weather"
   manageIpc: false
@@ -689,7 +691,7 @@ Panel {
             Row {
               Text {
                 text: root.temperature
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 font.pixelSize: Style.font.display
                 font.bold: true
@@ -700,7 +702,7 @@ Panel {
               visible: root.current !== null
               width: parent.width
               text: "Feels " + WeatherModel.fixed(root.current ? (root.current.heatIndex !== undefined ? root.current.heatIndex : root.current.windChill) : undefined, 0) + root.unit.temperature
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               opacity: 0.6
               font.pixelSize: Style.font.bodySmall
               elide: Text.ElideRight
@@ -711,7 +713,7 @@ Panel {
               width: parent.width
               text: "High " + WeatherModel.fixed(root.firstDaily ? root.firstDaily.high : undefined, 0) + root.unit.temperature
                     + " · Low " + WeatherModel.fixed(root.firstDaily ? root.firstDaily.low : undefined, 0) + root.unit.temperature
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               opacity: 0.6
               font.pixelSize: Style.font.bodySmall
               elide: Text.ElideRight
@@ -721,7 +723,7 @@ Panel {
               visible: root.stationName !== ""
               width: parent.width
               text: "󰍎 " + root.stationName + (root.activeStationId ? " · " + root.activeStationId : " · Open-Meteo")
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               opacity: 0.62
               font.pixelSize: Style.font.caption
               elide: Text.ElideRight
@@ -731,7 +733,7 @@ Panel {
               visible: root.weatherWarning !== ""
               width: parent.width
               text: "⚠ " + root.weatherWarning
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.pixelSize: Style.font.bodySmall
               wrapMode: Text.WordWrap
             }
@@ -739,7 +741,7 @@ Panel {
             Text {
               visible: root.current !== null
               text: root.showStationDetails ? "Less ▴" : "More ▾"
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.pixelSize: Style.font.caption
               font.bold: true
               font.underline: true
@@ -757,7 +759,7 @@ Panel {
 
             Text {
               text: "󰒓"
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.icon
               ToolTip.visible: settingsHover.hovered
@@ -768,7 +770,7 @@ Panel {
 
             Text {
               text: root.loading || root.forecastLoading ? "" : "󰑓"
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.icon
               RotationAnimator on rotation { running: root.loading || root.forecastLoading; from: 0; to: 360; duration: 900; loops: Animation.Infinite }
@@ -784,7 +786,7 @@ Panel {
           visible: root.errorMessage !== ""
           width: parent.width
           text: root.errorMessage
-          color: Color.urgent
+          color: Commons.Color.urgent
           font.pixelSize: Style.font.bodySmall
           wrapMode: Text.WordWrap
         }
@@ -797,7 +799,7 @@ Panel {
           Text {
             width: parent.width
             text: [root.stationName || root.activeStationId, root.condition].filter(function(value) { return value }).join(" · ") + (root.travelMode ? " · traveling" : "")
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             opacity: 0.6
             font.pixelSize: Style.font.bodySmall
             elide: Text.ElideRight
@@ -833,7 +835,7 @@ Panel {
                   Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData[0]
-                    color: Color.accent
+                    color: Commons.Color.accent
                     font.family: root.bar ? root.bar.fontFamily : Style.font.family
                     font.pixelSize: Style.font.icon
                   }
@@ -844,14 +846,14 @@ Panel {
 
                     Text {
                       text: modelData[2]
-                      color: Color.popups.text
+                      color: Commons.Color.popups.text
                       font.pixelSize: Style.font.bodySmall
                       font.bold: true
                     }
 
                     Text {
                       text: modelData[1]
-                      color: Color.popups.text
+                      color: Commons.Color.popups.text
                       opacity: 0.55
                       font.pixelSize: Style.font.caption
                     }
@@ -873,9 +875,9 @@ Panel {
               width: (content.width - Style.space(8)) / 2
               height: Style.space(34)
               radius: Style.cornerRadius
-              color: root.activeTab === index ? Color.accent : Style.normalFill
-              border.color: root.activeTab === index ? Color.accent : Color.popups.border
-              Text { anchors.centerIn: parent; text: modelData; color: root.activeTab === index ? Color.popups.background : Color.popups.text; font.pixelSize: Style.font.bodySmall; font.bold: root.activeTab === index }
+              color: root.activeTab === index ? Commons.Color.accent : Style.normalFill
+              border.color: root.activeTab === index ? Commons.Color.accent : Commons.Color.popups.border
+              Text { anchors.centerIn: parent; text: modelData; color: root.activeTab === index ? Commons.Color.popups.background : Commons.Color.popups.text; font.pixelSize: Style.font.bodySmall; font.bold: root.activeTab === index }
               MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.activeTab = index }
             }
           }
@@ -948,7 +950,7 @@ Panel {
             }
 
             ctx.save()
-            ctx.strokeStyle = Color.popups.border
+            ctx.strokeStyle = Commons.Color.popups.border
             ctx.globalAlpha = 0.45
             ctx.lineWidth = 1
             for (index = 0; index < 3; index++) {
@@ -1003,7 +1005,7 @@ Panel {
 
             var currentX = pointX(currentIndex)
             ctx.save()
-            ctx.fillStyle = Color.urgent
+            ctx.fillStyle = Commons.Color.urgent
             ctx.globalAlpha = 0.65
             for (var dotY = top; dotY <= top + chartHeight; dotY += Style.space(6))
               ctx.fillRect(currentX - 1, dotY, 2, 2)
@@ -1054,11 +1056,11 @@ Panel {
                 ctx.fillStyle = WeatherModel.weatherColor(points[index].iconCode)
                 ctx.fillText(WeatherModel.weatherGlyph(points[index].iconCode), labelX - Style.space(1), temperatureLabelY)
                 ctx.textAlign = "left"
-                ctx.fillStyle = Color.popups.text
+                ctx.fillStyle = Commons.Color.popups.text
                 ctx.fillText(temperatureLabel, labelX + Style.space(1), temperatureLabelY)
               } else {
                 ctx.textAlign = "center"
-                ctx.fillStyle = Color.popups.text
+                ctx.fillStyle = Commons.Color.popups.text
                 ctx.fillText(temperatureLabel, labelX, temperatureLabelY)
               }
 
@@ -1124,7 +1126,7 @@ Panel {
               anchors.right: parent.right
               anchors.bottom: parent.bottom
               height: 1
-              color: Color.popups.border
+              color: Commons.Color.popups.border
               opacity: 0.28
             }
 
@@ -1138,7 +1140,7 @@ Panel {
                 width: Style.space(48)
                 anchors.verticalCenter: parent.verticalCenter
                 text: dailyDelegate.index === 0 ? "Today" : WeatherModel.shortDay(modelData.date)
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font.pixelSize: Style.font.bodySmall
                 font.bold: dailyDelegate.index === 0
               }
@@ -1182,7 +1184,7 @@ Panel {
                   width: Style.space(34)
                   anchors.verticalCenter: parent.verticalCenter
                   text: WeatherModel.fixed(dailyDelegate.dayLow, 0) + "°"
-                  color: Color.popups.text
+                  color: Commons.Color.popups.text
                   opacity: 0.65
                   font.pixelSize: Style.font.caption
                   horizontalAlignment: Text.AlignRight
@@ -1193,7 +1195,7 @@ Panel {
                   width: Style.space(34)
                   anchors.verticalCenter: parent.verticalCenter
                   text: WeatherModel.fixed(dailyDelegate.dayHigh, 0) + "°"
-                  color: Color.popups.text
+                  color: Commons.Color.popups.text
                   font.pixelSize: Style.font.caption
                 }
               }
@@ -1229,11 +1231,11 @@ Panel {
           visible: root.firstDaily !== null
           width: parent.width
           spacing: Style.space(18)
-          Text { text: "󰖜 Sunrise " + WeatherModel.shortTime(root.firstDaily ? root.firstDaily.sunrise : ""); color: Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
-          Text { text: "󰖛 Sunset " + WeatherModel.shortTime(root.firstDaily ? root.firstDaily.sunset : ""); color: Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
-          Text { text: root.firstDaily ? root.firstDaily.moonPhase : ""; color: Color.popups.text; opacity: 0.65; font.pixelSize: Style.font.caption }
+          Text { text: "󰖜 Sunrise " + WeatherModel.shortTime(root.firstDaily ? root.firstDaily.sunrise : ""); color: Commons.Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
+          Text { text: "󰖛 Sunset " + WeatherModel.shortTime(root.firstDaily ? root.firstDaily.sunset : ""); color: Commons.Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
+          Text { text: root.firstDaily ? root.firstDaily.moonPhase : ""; color: Commons.Color.popups.text; opacity: 0.65; font.pixelSize: Style.font.caption }
           Item { width: Math.max(0, content.width - Style.space(360)); height: 1 }
-          Text { text: root.activeStationId; color: Color.popups.text; opacity: 0.45; font.pixelSize: Style.font.caption; MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.openStationDashboard() } }
+          Text { text: root.activeStationId; color: Commons.Color.popups.text; opacity: 0.45; font.pixelSize: Style.font.caption; MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.openStationDashboard() } }
         }
       }
 
@@ -1241,7 +1243,7 @@ Panel {
         anchors.fill: parent
         visible: root.showSettingsPage
         z: 100
-        color: Color.popups.background
+        color: Commons.Color.popups.background
 
         Column {
           anchors.fill: parent
@@ -1254,21 +1256,21 @@ Panel {
             Text {
               width: parent.width - Style.space(40)
               text: "Weather settings"
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               font.pixelSize: Style.font.title
               font.bold: true
             }
 
             Text {
               text: "󰅖"
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.icon
               MouseArea { anchors.fill: parent; anchors.margins: -Style.space(6); cursorShape: Qt.PointingHandCursor; onClicked: root.showSettingsPage = false }
             }
           }
 
-          Text { text: "Weather Underground / Weather.com API key"; color: Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
+          Text { text: "Weather Underground / Weather.com API key"; color: Commons.Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
           TextField {
             width: parent.width
             text: root.draftApiKey
@@ -1277,7 +1279,7 @@ Panel {
             onTextChanged: root.draftApiKey = text
           }
 
-          Text { visible: WeatherModel.trim(root.draftApiKey) !== ""; text: "Weather Underground station ID"; color: Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
+          Text { visible: WeatherModel.trim(root.draftApiKey) !== ""; text: "Weather Underground station ID"; color: Commons.Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
           TextField {
             visible: WeatherModel.trim(root.draftApiKey) !== ""
             width: parent.width
@@ -1286,7 +1288,7 @@ Panel {
             onTextChanged: root.draftStationId = text
           }
 
-          Text { visible: WeatherModel.trim(root.draftApiKey) === ""; text: "Open-Meteo location"; color: Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
+          Text { visible: WeatherModel.trim(root.draftApiKey) === ""; text: "Open-Meteo location"; color: Commons.Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
           TextField {
             visible: WeatherModel.trim(root.draftApiKey) === ""
             width: parent.width
@@ -1300,12 +1302,12 @@ Panel {
             visible: root.settingsError !== ""
             width: parent.width
             text: root.settingsError
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.pixelSize: Style.font.caption
             wrapMode: Text.WordWrap
           }
 
-          Text { text: "Meteoblue API key"; color: Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
+          Text { text: "Meteoblue API key"; color: Commons.Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
           TextField {
             width: parent.width
             text: root.draftMeteoblueApiKey
@@ -1317,7 +1319,7 @@ Panel {
           Row {
             width: parent.width
             spacing: Style.space(10)
-            Text { anchors.verticalCenter: parent.verticalCenter; text: "Units"; color: Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
+            Text { anchors.verticalCenter: parent.verticalCenter; text: "Units"; color: Commons.Color.popups.text; opacity: 0.72; font.pixelSize: Style.font.caption }
             ComboBox {
               width: Style.space(190)
               model: ["Metric (°C, km/h)", "Imperial (°F, mph)", "UK hybrid (°C, mph)"]
@@ -1335,9 +1337,9 @@ Panel {
               width: Style.space(120)
               height: Style.space(34)
               radius: Style.cornerRadius
-              color: Color.accent
+              color: Commons.Color.accent
               opacity: root.settingsSaving ? 0.6 : 1
-              Text { anchors.centerIn: parent; text: root.settingsSaving ? "Saving…" : "Save"; color: Color.popups.background; font.bold: true }
+              Text { anchors.centerIn: parent; text: root.settingsSaving ? "Saving…" : "Save"; color: Commons.Color.popups.background; font.bold: true }
               MouseArea { anchors.fill: parent; enabled: !root.settingsSaving; cursorShape: Qt.PointingHandCursor; onClicked: root.saveSettingsPage() }
             }
 
@@ -1346,8 +1348,8 @@ Panel {
               height: Style.space(34)
               radius: Style.cornerRadius
               color: Style.normalFill
-              border.color: Color.popups.border
-              Text { anchors.centerIn: parent; text: "Cancel"; color: Color.popups.text }
+              border.color: Commons.Color.popups.border
+              Text { anchors.centerIn: parent; text: "Cancel"; color: Commons.Color.popups.text }
               MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.showSettingsPage = false }
             }
           }

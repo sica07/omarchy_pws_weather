@@ -29,7 +29,7 @@ With a Meteoblue key, the plugin requests the `basic-1h` and `basic-day` package
 
 ## Requirements and installation
 
-- Omarchy with the Quickshell-based `omarchy-shell` and schema-version-1 plugin support (originally developed for Omarchy 4).
+- Omarchy with the Quickshell-based `omarchy-shell` and schema-version-1 plugin support (updated for the Omarchy 4.5 / 4.6+ shell contract, including Qt 6.12 palette namespacing).
 - `curl`, Python 3 (standard library only), and an internet connection for weather requests.
 - A Weather Underground / Weather.com API key and station ID for PWS mode.
 - No API key for the default Open-Meteo mode or forecasts.
@@ -97,7 +97,7 @@ If the selected location is wrong, try a more specific search. IP geolocation is
 
 ### Bar widget
 
-The bar shows a weather icon and the current temperature. **Show condition text in bar** optionally adds the condition description. Hover for the station/location, conditions, and feels-like temperature, or the current error message. The widget dims while current observations are loading.
+On horizontal bars, the widget shows a weather icon and the current temperature. On vertical left/right bars, it uses an icon-only layout sized to the bar width, with temperature and conditions available in the tooltip and popup. **Show condition text in bar** optionally adds the condition description. Hover for the station/location, conditions, and feels-like temperature, or the current error message. The widget dims while current observations are loading.
 
 ### Current summary and expanded measurements
 

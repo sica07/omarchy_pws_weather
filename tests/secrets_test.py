@@ -5,6 +5,7 @@ from pathlib import Path
 import stat
 import subprocess
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -98,7 +99,13 @@ class SecretsTest(unittest.TestCase):
         process = subprocess.Popen(['curl', '-q', '-sS', '--config', '-'],
                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
-            cmdline = Path(f'/proc/{process.pid}/cmdline').read_bytes()
+            # /proc can briefly expose an empty argv during process startup.
+            deadline = time.monotonic() + 1
+            cmdline = b''
+            while not cmdline and process.poll() is None and time.monotonic() < deadline:
+                cmdline = Path(f'/proc/{process.pid}/cmdline').read_bytes()
+                if not cmdline:
+                    time.sleep(0.01)
             self.assertNotIn(b'DUMMY-SECRET', cmdline)
             self.assertIn(b'--config', cmdline)
             # Local file fixture requires neither a real key nor network access.
@@ -111,6 +118,8 @@ class SecretsTest(unittest.TestCase):
             if process.poll() is None:
                 process.kill()
                 process.wait()
+            for stream in (process.stdin, process.stdout, process.stderr):
+                stream.close()
 
 
 if __name__ == '__main__':
